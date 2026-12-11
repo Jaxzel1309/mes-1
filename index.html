@@ -1,0 +1,381 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Un mes contigo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página interactiva de aniversario de un mes. Galería de fotos, mensaje romántico con scroll revelado y cupón interactivo para una cena. Regalo digital de pareja.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Romantic, warm, intimate — not saccharine */
+  :root {
+    --bg: #FBF8F4;
+    --bg-warm: #F5EDE3;
+    --fg: #3D2E2A;
+    --fg-soft: #7A6560;
+    --accent: #C47D5A;
+    --accent-soft: #E8C4AD;
+    --blush: #E8D0C8;
+    --gold: #BFA67A;
+    --white: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A1412;
+      --bg-warm: #241C18;
+      --fg: #E8DDD6;
+      --fg-soft: #A69490;
+      --accent: #D4916E;
+      --accent-soft: #5C3F30;
+      --blush: #3A2A25;
+      --gold: #C4A86A;
+      --white: #2A211D;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1A1412;
+    --bg-warm: #241C18;
+    --fg: #E8DDD6;
+    --fg-soft: #A69490;
+    --accent: #D4916E;
+    --accent-soft: #5C3F30;
+    --blush: #3A2A25;
+    --gold: #C4A86A;
+    --white: #2A211D;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    margin: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding-block: 3rem;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    animation: fadeIn 1.5s ease;
+  }
+  .date-badge {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent-soft);
+    border-radius: 100px;
+    padding: 0.35rem 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--fg);
+    margin: 0 0 0.3rem;
+    text-wrap: balance;
+  }
+  .hero .subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--fg-soft);
+    margin: 0;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 2.5rem 0;
+    color: var(--accent-soft);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  }
+
+  /* Photo */
+  .photo-section {
+    text-align: center;
+    margin: 2rem 0;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .photo-frame {
+    position: relative;
+    display: inline-block;
+    max-width: 340px;
+    width: 100%;
+  }
+  .photo-frame img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    display: block;
+  }
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 20px;
+    border: 1.5px solid var(--accent-soft);
+    pointer-events: none;
+  }
+  .photo-caption {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--fg-soft);
+    margin-top: 1rem;
+  }
+
+  /* Message */
+  .message-section {
+    margin: 2rem 0;
+  }
+  .message-section p {
+    font-size: 0.98rem;
+    margin: 0 0 1.2rem;
+    color: var(--fg);
+  }
+  .message-section p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    float: left;
+    line-height: 1;
+    margin-right: 6px;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  .emphasis {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--accent);
+  }
+
+  /* Coupon */
+  .coupon {
+    background: var(--bg-warm);
+    border: 2px dashed var(--accent-soft);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .coupon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(196,125,90,0.15);
+  }
+  .coupon::before, .coupon::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: var(--bg);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .coupon::before { left: -14px; }
+  .coupon::after { right: -14px; }
+
+  .coupon-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .coupon-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin: 0.5rem 0;
+    line-height: 1.3;
+  }
+  .coupon-desc {
+    font-size: 0.85rem;
+    color: var(--fg-soft);
+    margin: 0.5rem 0 1rem;
+  }
+  .coupon-valid {
+    font-size: 0.7rem;
+    color: var(--fg-soft);
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+  .coupon-emoji {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .coupon.redeemed {
+    border-color: var(--gold);
+    border-style: solid;
+    background: linear-gradient(135deg, var(--bg-warm), var(--blush));
+  }
+  .coupon.redeemed .coupon-stamp {
+    display: block;
+  }
+  .coupon-stamp {
+    display: none;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-top: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+  }
+  .signature {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--accent);
+  }
+  .footer-note {
+    font-size: 0.72rem;
+    color: var(--fg-soft);
+    margin-top: 0.5rem;
+    opacity: 0.6;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 500px) {
+    .hero h1 { font-size: 2.2rem; }
+    .coupon { padding: 1.5rem 1.2rem; }
+    .coupon-title { font-size: 1.35rem; }
+    .photo-frame { max-width: 280px; }
+  }
+</style>
+
+<div class="container">
+  <div class="hero">
+    <div class="date-badge">11 de noviembre — 11 de diciembre</div>
+    <h1>Un mes contigo</h1>
+    <p class="subtitle">y cada día ha valido la pena</p>
+  </div>
+
+  <div class="divider">✦</div>
+
+  <div class="photo-section reveal">
+    <div class="photo-frame">
+      <img src="foto.jpg" alt="Nuestra cita">
+    </div>
+    <p class="photo-caption">De las cosas bonitas que nos han pasado</p>
+  </div>
+
+  <div class="divider reveal">✦</div>
+
+  <div class="message-section reveal">
+    <p>Hay personas que llegan y simplemente se quedan. No porque uno las busque, no porque uno las necesite, sino porque la vida, que a veces parece que no tiene ni idea de lo que hace, por una vez hace algo bien.</p>
+
+    <p>Vos llegaste así. Sin manual, sin aviso, sin que yo estuviera buscando nada. Y de repente todo empezó a sentirse un poco más bonito. Las tardes, las conversaciones, hasta los silencios. <span class="emphasis">Todo se siente distinto cuando estás.</span></p>
+
+    <p>Un mes suena corto. Pero un mes contigo ha sido suficiente para saber que quiero más. Más citas, más risas, más momentos donde simplemente estemos juntos sin necesitar nada más.</p>
+
+    <p>Gracias por hacer parte de mi vida. Gracias por quedarte. Gracias por ser vos.</p>
+
+    <p><span class="emphasis">Espero que esto sea apenas el comienzo de algo muy largo y muy bonito.</span></p>
+  </div>
+
+  <div class="divider reveal">✦</div>
+
+  <div class="reveal">
+    <div class="coupon" id="coupon" onclick="redeemCoupon()">
+      <span class="coupon-emoji">🍽️</span>
+      <div class="coupon-label">Cupón de aniversario</div>
+      <div class="coupon-title">Una cena juntos</div>
+      <div class="coupon-desc">Donde vos elijas. Yo invito.</div>
+      <div class="coupon-valid">Válido cuando quieras usarlo · Toca para redimir</div>
+      <div class="coupon-stamp">♥ Redimido ♥</div>
+    </div>
+  </div>
+
+  <div class="footer reveal">
+    <div class="signature">Con cariño, Alex 🤍</div>
+    <div class="footer-note">Un mes · Muchos más por venir</div>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Coupon
+  function redeemCoupon() {
+    const c = document.getElementById('coupon');
+    if (!c.classList.contains('redeemed')) {
+      c.classList.add('redeemed');
+      try { localStorage.setItem('coupon-redeemed', 'true'); } catch(e) {}
+    }
+  }
+  // Restore coupon state
+  try {
+    if (localStorage.getItem('coupon-redeemed') === 'true') {
+      document.getElementById('coupon').classList.add('redeemed');
+    }
+  } catch(e) {}
+</script>
+
+</body></html>
